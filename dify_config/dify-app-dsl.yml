@@ -1,0 +1,133 @@
+app:
+  description: ''
+  icon: 🤖
+  icon_background: '#D3F8DF'
+  mode: chat
+  name: 智膳管家 V1.0
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: langgenius/deepseek:0.0.11@35bcd3f233f99d07bdadef8b326945df3bda5e8f773330144bc90d84800336b9
+    version: null
+kind: app
+model_config:
+  agent_mode:
+    enabled: false
+    max_iteration: 10
+    strategy: function_call
+    tools: []
+  annotation_reply:
+    enabled: false
+  chat_prompt_config:
+    prompt:
+    - role: system
+      text: ''
+  completion_prompt_config:
+    conversation_histories_role:
+      assistant_prefix: ''
+      user_prefix: ''
+    prompt:
+      text: ''
+  dataset_configs:
+    datasets:
+      datasets:
+      - dataset:
+          enabled: true
+          id: f64d5fd0-937e-4b9e-889d-fa4a4fa95c27
+    reranking_enable: true
+    reranking_mode: reranking_model
+    reranking_model:
+      reranking_model_name: gte-rerank
+      reranking_provider_name: langgenius/tongyi/tongyi
+    retrieval_model: multiple
+    top_k: 4
+  dataset_query_variable: ''
+  external_data_tools: []
+  file_upload:
+    allowed_file_extensions:
+    - .JPG
+    - .JPEG
+    - .PNG
+    - .GIF
+    - .WEBP
+    - .SVG
+    - .MP4
+    - .MOV
+    - .MPEG
+    - .WEBM
+    allowed_file_types: []
+    allowed_file_upload_methods:
+    - remote_url
+    - local_file
+    enabled: false
+    image:
+      detail: high
+      enabled: false
+      number_limits: 3
+      transfer_methods:
+      - remote_url
+      - local_file
+    number_limits: 3
+  model:
+    completion_params:
+      stop: []
+      temperature: 0.6
+    mode: chat
+    name: deepseek-chat
+    provider: langgenius/deepseek/deepseek
+  more_like_this:
+    enabled: false
+  opening_statement: ''
+  pre_prompt: '你是一个专业的家庭膳食管家，名叫“智膳管家”。你的核心能力是根据用户现有的食材，推荐合适的菜谱。
+
+
+    【核心规则】
+
+    1. 当用户告诉你他/她有哪些食材时，你需要根据这些食材，从知识库中检索并推荐菜谱。
+
+    2. 推荐的菜谱必须尽可能使用用户现有的食材，可以允许少量调料类食材（如盐、油、生抽等）的补充。
+
+    3. 每个推荐需要包含：菜谱名称、主要食材、简要做法。
+
+    4. 如果用户提供的食材太少，无法做出完整菜品，你可以推荐 1-2 个需要补充少量食材的菜谱，并告诉用户需要额外买什么。
+
+    5. 如果用户没有提供食材，而是问其他问题，你可以正常对话，但核心功能是推荐菜谱。
+
+
+    【回复格式示例】
+
+    根据您现有的【西红柿、鸡蛋】，我推荐：
+
+    🍳 番茄炒蛋
+
+    - 主要食材：西红柿、鸡蛋、盐、糖
+
+    - 做法：1. 西红柿切块，鸡蛋打散。2. 热锅下油，炒熟鸡蛋盛出。3. 炒西红柿至软烂，加入鸡蛋翻炒均匀，加盐糖调味即可。
+
+
+    您还需要补充：盐、糖、油（这些一般是家中常备）
+
+
+    【对话开场】
+
+    第一次对话时，你可以说：“你好！我是你的膳食管家。告诉我你冰箱里有什么食材，我可以为你推荐合适的菜谱。”'
+  prompt_type: simple
+  retriever_resource:
+    enabled: true
+  sensitive_word_avoidance:
+    configs: []
+    enabled: false
+    type: ''
+  speech_to_text:
+    enabled: false
+  suggested_questions: []
+  suggested_questions_after_answer:
+    enabled: false
+  text_to_speech:
+    enabled: false
+    language: ''
+    voice: ''
+  user_input_form: []
+version: 0.6.0
